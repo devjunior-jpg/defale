@@ -1,0 +1,193 @@
+/* --- VARIABLES & REINITIALISATION --- */
+:root {
+    --primary-color: #1e5631;      /* Vert nature */
+    --secondary-color: #4c9a2a;    /* Vert clair */
+    --accent-color: #e67e22;       /* Orange chaleureux */
+    --bg-color: #f4f7f6;           /* Gris très doux */
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --text-muted: #666666;
+    --radius: 12px;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- EN-TÊTE / HERO --- */
+.hero {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.hero .tagline {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* --- CONTENEUR PRINCIPAL --- */
+.container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* --- CARTES DE CONTENU --- */
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.card h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 4px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+.card h3 {
+    margin: 1.5rem 0 1rem 0;
+    color: var(--secondary-color);
+}
+
+.highlight-text {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+}
+
+/* --- GRILLE DE LIMITES --- */
+.boundaries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+    background-color: #f8faf8;
+    padding: 1rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.bound-item span {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.info-extra {
+    margin-top: 1rem;
+    color: var(--text-muted);
+}
+
+/* --- GRILLE DES LOCALITES --- */
+.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.location-card {
+    background-color: #fafafa;
+    border: 1px solid #eef2fe;
+    padding: 1rem;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-color: var(--secondary-color);
+}
+
+.location-card h3 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.location-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* --- GRILLE DE VIDEOS --- */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.video-item {
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.video-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* --- PIED DE PAGE --- */
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+/* --- ADAPTATION MOBILE --- */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .card {
+        padding: 1.2rem;
+    }
+}
